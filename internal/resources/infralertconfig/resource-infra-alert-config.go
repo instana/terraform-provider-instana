@@ -104,6 +104,7 @@ func buildInfraAlertConfigSchema() schema.Schema {
 				Validators: []validator.String{
 					stringvalidator.OneOf(RuleLogicalOperatorAND, RuleLogicalOperatorOR),
 				},
+			},
 			InfraAlertConfigFieldEnabled: schema.BoolAttribute{
 				Description: InfraAlertConfigDescEnabled,
 				Optional:    true,
