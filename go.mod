@@ -12,7 +12,7 @@ require (
 	github.com/hashicorp/terraform-plugin-go v0.27.0
 	github.com/hashicorp/terraform-plugin-log v0.9.0
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.36.1
-	github.com/instana/instana-go-client v1.6.4
+	github.com/instana/instana-go-client v1.6.5
 	github.com/rs/xid v1.5.0
 	github.com/stretchr/testify v1.11.1
 )
@@ -61,7 +61,3 @@ require (
 	gopkg.in/resty.v1 v1.12.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
-
-// replace github.com/instana/instana-go-client => ../instana-go-client
-
-replace github.com/instana/instana-go-client => github.com/instana/instana-go-client v1.6.5-0.20261112035033-c8cf5ffb3d4b
