@@ -907,6 +907,8 @@ func buildV1Schema() schema.Schema {
 	s := buildLogAlertConfigSchema()
 	s.Version = 1
 	s.Attributes[LogAlertConfigFieldRules] = buildV1RulesSchema()
+	// enabled did not exist in v1 state; the upgrader sets it to its default.
+	delete(s.Attributes, LogAlertConfigFieldEnabled)
 	return s
 }
 
@@ -945,6 +947,8 @@ func upgradeStateV1ToV2(ctx context.Context, req resource.UpgradeStateRequest, r
 		TagFilter:           v1State.TagFilter,
 		TimeThreshold:       v1State.TimeThreshold,
 		CustomPayloadFields: v1State.CustomPayloadFields,
+		// v1 state has no enabled flag; use the schema default.
+		Enabled: types.BoolValue(shared.EnabledDefaultValue),
 	}
 
 	// A null rules object stays null; otherwise wrap it in a one-element list.

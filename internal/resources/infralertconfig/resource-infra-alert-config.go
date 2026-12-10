@@ -826,6 +826,8 @@ func buildV2Schema() schema.Schema {
 	// rule_logical_operator did not exist in v2 state; leaving it in the prior schema
 	// would make the upgrader read a null value that is then written back to v3 state.
 	delete(s.Attributes, InfraAlertConfigFieldRuleLogicalOperator)
+	// enabled did not exist in v2 state either; the upgrader sets it to its default.
+	delete(s.Attributes, InfraAlertConfigFieldEnabled)
 	return s
 }
 
@@ -884,6 +886,8 @@ func (r *infraAlertConfigResource) GetStateUpgraders(ctx context.Context) map[in
 					RuleLogicalOperator: types.StringValue(RuleLogicalOperatorAND),
 					EvaluationType:      v2State.EvaluationType,
 					Triggering:          v2State.Triggering,
+					// v2 state has no enabled flag; use the schema default.
+					Enabled: types.BoolValue(InfraAlertConfigDefaultEnabled),
 				}
 
 				// v2 stored a single rule object; v3 stores a list — wrap it.
