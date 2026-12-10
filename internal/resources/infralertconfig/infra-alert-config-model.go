@@ -21,6 +21,7 @@ type InfraAlertConfigModel struct {
 	RuleLogicalOperator types.String             `tfsdk:"rule_logical_operator"`
 	EvaluationType      types.String             `tfsdk:"evaluation_type"`
 	Triggering          types.Bool               `tfsdk:"triggering"`
+	Enabled            types.Bool               `tfsdk:"enabled"`
 }
 
 // InfraAlertChannelsModel represents the alert channels model
