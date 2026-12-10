@@ -1,3 +1,18 @@
+## [v8.0.1](https://github.com/instana/terraform-provider-instana/tree/v8.0.1) (2026-12-10)
+
+[Full Changelog](https://github.com/instana/terraform-provider-instana/compare/v8.0.0...v8.0.1)
+
+**Implemented enhancements:**
+
+- Added an optional `enabled` attribute (default `true`) to the `instana_infra_alert_config`, `instana_slo_alert_config`, `instana_synthetic_alert_config` and `instana_log_alert_config` resources to enable or disable an alert configuration. Changing `enabled` calls the dedicated `enable`/`disable` endpoint of the alert configuration after the create/update request, so the alert state is managed through the same resource.
+- Upgraded `instana-go-client` from v1.6.4 to v1.6.5.
+
+**Merged pull requests:**
+
+- Add Enable/Disable Functionality for Infrastructure, SLO, Synthetic, and Log Alerts [\#160](https://github.com/instana/terraform-provider-instana/pull/160) ([georgekutty-1](https://github.com/georgekutty-1))
+
+
+
 ## [v8.0.0](https://github.com/instana/terraform-provider-instana/tree/v8.0.0) (2026-11-17)
 
 [Full Changelog](https://github.com/instana/terraform-provider-instana/compare/v7.9.4...v8.0.0)
